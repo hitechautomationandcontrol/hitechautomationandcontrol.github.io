@@ -58,7 +58,7 @@
   </header>
 
   <!-- Hero Section -->
-  
+  <section id="home" class="hero-gradient text-white py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
       <div>
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-4">
@@ -67,20 +67,33 @@
         <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-5">
           Hitech Automation <span class="text-sky-300">And Control</span>
         </h1>
-        <p class="text-slate-200 text-base sm:text-lg mb-8 max-w-xl"><!-- Home Page Search Bar -->
-<form id="heroSearchForm" class="mb-7 max-w-xl">
-  <div class="flex items-center bg-white rounded-xl p-1.5 shadow-lg border border-white/20">
-    <i class="fas fa-search text-slate-400 pl-3 pr-2"></i>
-    <input id="heroSearchInput" type="text" placeholder="Search PLC, VFD, MCB, RCCB, Sensor, Cable..."
-           class="w-full py-2.5 text-slate-800 text-sm sm:text-base focus:outline-none bg-transparent" />
-    <button type="submit"
-            class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition shrink-0">
-      Search
-    </button>
-  </div>
-</form>
+        <p class="text-slate-200 text-base sm:text-lg mb-8 max-w-xl">
           Trusted industrial automation supplier for PLC/HMI, VFD &amp; Control Panels, Industrial Switchgear, Sensors, SMPS, and Maintenance Services. Order online via Amazon, IndiaMART, or directly on WhatsApp.
         </p>
+
+        <!-- Home Page Search Bar -->
+        <form id="heroSearchForm" class="mb-7 max-w-xl">
+          <div class="flex items-center bg-white rounded-xl p-1.5 shadow-lg border border-white/20">
+            <i class="fas fa-search text-slate-400 pl-3 pr-2"></i>
+            <input id="heroSearchInput" type="text" placeholder="Search PLC, VFD, MCB, RCCB, Sensor, Cable..."
+                   class="w-full py-2.5 text-slate-800 text-sm sm:text-base focus:outline-none bg-transparent" />
+            <button type="submit"
+                    class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition shrink-0">
+              Search
+            </button>
+          </div>
+        </form>
+
+        <!-- Highlighted Visit Shop Banner -->
+        <div class="mb-6 inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm sm:text-base shadow-lg ring-2 ring-red-300">
+          <i class="fas fa-store text-lg"></i>
+          <span>Need guidance? Visit our store for expert advice</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hitech+Automation+And+Control+Bhagatbapa+Complex+Vastral+Road+Amraiwadi+Ahmedabad+Gujarat+380026"
+             target="_blank" rel="noopener noreferrer"
+             class="ml-1 inline-flex items-center gap-1 bg-white hover:bg-red-50 text-red-700 text-xs font-semibold px-3 py-1 rounded-lg transition">
+            <i class="fas fa-location-dot"></i> Map
+          </a>
+        </div>
 
         <div class="flex flex-wrap gap-3">
           <a href="https://www.amazon.in/s?me=A28A0AZ60EOA51&ref=sf_seller_app_share_new" target="_blank" rel="noopener noreferrer"
@@ -178,8 +191,12 @@
           <select id="categoryFilter" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
             <option value="all">All Categories</option>
             <option value="Automation">PLC / HMI / Automation</option>
+            <option value="Starters & Panels">Starters &amp; Panels</option>
             <option value="Switchgear">Switchgear &amp; Power</option>
+            <option value="Contactors & Relays">Contactors &amp; Relays</option>
+            <option value="Meters & Timers">Meters &amp; Timers</option>
             <option value="Sensors">Sensors &amp; Instruments</option>
+            <option value="Cables & Accessories">Cables &amp; Accessories</option>
             <option value="Services">Services</option>
           </select>
         </div>
@@ -399,24 +416,27 @@
     </div>
   </div>
 
-  <script src="products.js"></script><script src="amazon-products.js"></script>
-<script>
+  <!-- External Product Catalogs -->
+  <script src="products.js"></script>
+  <script src="amazon-products.js"></script>
+
+  <script>
     const WHATSAPP_NUMBER = "919904302726";
 
     const allRawProducts = [
-  ...(window.HITECH_PRODUCTS || []),
-  ...(window.AMAZON_PRODUCTS || [])
-];
+      ...(window.HITECH_PRODUCTS || []),
+      ...(window.AMAZON_PRODUCTS || [])
+    ];
 
-const products = allRawProducts.map(p => ({
-  ...p,
-  icon: p.category === "Automation" ? "fa-microchip"
-      : p.category === "Switchgear" ? "fa-bolt"
-      : p.category === "Sensors" ? "fa-satellite-dish"
-      : p.category === "Services" ? "fa-screwdriver-wrench"
-      : p.category === "Cables & Accessories" ? "fa-plug"
-      : "fa-sliders"
-}));
+    const products = allRawProducts.map(p => ({
+      ...p,
+      icon: p.category === "Automation" ? "fa-microchip"
+          : p.category === "Switchgear" ? "fa-bolt"
+          : p.category === "Sensors" ? "fa-satellite-dish"
+          : p.category === "Services" ? "fa-screwdriver-wrench"
+          : p.category === "Cables & Accessories" ? "fa-plug"
+          : "fa-sliders"
+    }));
 
     const productGrid = document.getElementById("productGrid");
     const productSearch = document.getElementById("productSearch");
@@ -428,7 +448,10 @@ const products = allRawProducts.map(p => ({
 
       const filtered = products.filter(p => {
         const matchesCat = cat === "all" || p.category === cat;
-        const matchesText = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        const matchesText =
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.desc || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q);
         return matchesCat && matchesText;
       });
 
@@ -444,12 +467,13 @@ const products = allRawProducts.map(p => ({
               <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl">
                 <i class="fas ${p.icon}"></i>
               </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">${p.category}</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">${p.category || "Product"}</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">${p.name}</h3>
-            <p class="text-sm text-slate-600 mb-5">${p.desc}</p>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">${p.name}</h3>
+            ${p.price ? `<p class="text-sm font-bold text-emerald-700 mb-2">${p.price}</p>` : ""}
+            <p class="text-sm text-slate-600 mb-5">${p.desc || ""}</p>
           </div>
-          <button onclick="quickInquire('${p.name.replace(/'/g, "\\'")}')"
+          <button onclick="quickInquire('${(p.name || "").replace(/'/g, "\\'")}')"
                   class="w-full inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold py-2.5 rounded-lg transition">
             <i class="fas fa-paper-plane"></i> Quick Order / Inquire
           </button>
@@ -465,24 +489,26 @@ const products = allRawProducts.map(p => ({
 
     productSearch.addEventListener("input", renderProducts);
     categoryFilter.addEventListener("change", renderProducts);
-    renderProducts();// Sync Hero Search Bar with Product Catalog Search
-const heroSearchForm = document.getElementById("heroSearchForm");
-const heroSearchInput = document.getElementById("heroSearchInput");
-
-if (heroSearchForm && heroSearchInput) {
-  heroSearchForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    productSearch.value = heroSearchInput.value;
-    categoryFilter.value = "all";
     renderProducts();
-    document.getElementById("products").scrollIntoView({ behavior: "smooth" });
-  });
 
-  heroSearchInput.addEventListener("input", function () {
-    productSearch.value = heroSearchInput.value;
-    renderProducts();
-  });
-}
+    // Sync Hero Search Bar with Product Catalog Search
+    const heroSearchForm = document.getElementById("heroSearchForm");
+    const heroSearchInput = document.getElementById("heroSearchInput");
+
+    if (heroSearchForm && heroSearchInput) {
+      heroSearchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        productSearch.value = heroSearchInput.value;
+        categoryFilter.value = "all";
+        renderProducts();
+        document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+      });
+
+      heroSearchInput.addEventListener("input", function () {
+        productSearch.value = heroSearchInput.value;
+        renderProducts();
+      });
+    }
 
     document.getElementById("whatsappForm").addEventListener("submit", function (e) {
       e.preventDefault();
