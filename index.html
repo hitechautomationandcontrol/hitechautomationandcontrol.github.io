@@ -388,47 +388,19 @@
     </div>
   </div>
 
-  <script>
+  <script src="products.js"></script>
+<script>
     const WHATSAPP_NUMBER = "919904302726";
 
-    const products = [
-      {
-        name: "PLC & HMI Controllers",
-        category: "Automation",
-        icon: "fa-microchip",
-        desc: "Programmable Logic Controllers and Touch Screen HMIs for industrial machines and process lines."
-      },
-      {
-        name: "VFD & Control Panels",
-        category: "Automation",
-        icon: "fa-sliders",
-        desc: "Variable Frequency Drives and custom-built automation control panels with safety protection."
-      },
-      {
-        name: "Industrial Switchgear",
-        category: "Switchgear",
-        icon: "fa-bolt",
-        desc: "MCBs, MCCBs, contactors, overload relays, isolators, and push-button stations."
-      },
-      {
-        name: "SMPS Power Supplies",
-        category: "Switchgear",
-        icon: "fa-plug",
-        desc: "DIN-rail and enclosed 24V DC industrial power supplies for continuous operation."
-      },
-      {
-        name: "Industrial Sensors",
-        category: "Sensors",
-        icon: "fa-satellite-dish",
-        desc: "Proximity sensors, photoelectric sensors, rotary encoders, and temperature controllers."
-      },
-      {
-        name: "Maintenance & Support",
-        category: "Services",
-        icon: "fa-screwdriver-wrench",
-        desc: "On-site troubleshooting, panel servicing, and automation upgrade support in Ahmedabad."
-      }
-    ];
+    const products = (window.HITECH_PRODUCTS || []).map(p => ({
+  ...p,
+  icon: p.category === "Automation" ? "fa-microchip"
+      : p.category === "Switchgear" ? "fa-bolt"
+      : p.category === "Sensors" ? "fa-satellite-dish"
+      : p.category === "Services" ? "fa-screwdriver-wrench"
+      : p.category === "Cables & Accessories" ? "fa-plug"
+      : "fa-sliders"
+}));
 
     const productGrid = document.getElementById("productGrid");
     const productSearch = document.getElementById("productSearch");
