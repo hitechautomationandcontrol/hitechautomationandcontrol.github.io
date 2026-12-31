@@ -388,11 +388,16 @@
     </div>
   </div>
 
-  <script src="products.js"></script>
+  <script src="products.js"></script><script src="amazon-products.js"></script>
 <script>
     const WHATSAPP_NUMBER = "919904302726";
 
-    const products = (window.HITECH_PRODUCTS || []).map(p => ({
+    const allRawProducts = [
+  ...(window.HITECH_PRODUCTS || []),
+  ...(window.AMAZON_PRODUCTS || [])
+];
+
+const products = allRawProducts.map(p => ({
   ...p,
   icon: p.category === "Automation" ? "fa-microchip"
       : p.category === "Switchgear" ? "fa-bolt"
